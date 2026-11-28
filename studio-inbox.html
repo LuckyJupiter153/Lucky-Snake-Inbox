@@ -5,30 +5,30 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>Lucky Snake — Studio Requests Inbox</title>
     <meta name="description" content="Dedicated player feedback, food ideas, theme requests, and bug report inbox for Lucky Snake." />
-    <meta name="theme-color" content="#080d18" />
+    <meta name="theme-color" content="#070b14" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet" />
     <style>
         :root {
-            --bg-canvas: #080d18;
+            --bg-canvas: #070b14;
             --bg-surface: #0f172a;
-            --bg-surface-hover: #141f35;
-            --bg-control: #131d31;
-            --border-hairline: rgba(148, 163, 184, 0.15);
+            --bg-surface-2: #131e36;
+            --bg-surface-hover: #182542;
+            --border-hairline: rgba(148, 163, 184, 0.16);
             --border-strong: rgba(148, 163, 184, 0.30);
             --text-primary: #f8fafc;
             --text-secondary: #cbd5e1;
             --text-muted: #94a3b8;
-            --accent-emerald: #10b981;
-            --accent-emerald-hover: #059669;
-            --accent-blue: #3b82f6;
-            --accent-blue-hover: #2563eb;
-            --state-new: #60a5fa;
-            --state-planned: #fbbf24;
-            --state-done: #4ade80;
-            --state-archived: #94a3b8;
-            --state-danger: #f87171;
+
+            /* Vibrant Lucky Snake Studio Palette */
+            --emerald: #10b981;
+            --emerald-bright: #34d399;
+            --gold: #fbbf24;
+            --sky: #38bdf8;
+            --violet: #a78bfa;
+            --coral: #fb7185;
+            --slate: #94a3b8;
         }
 
         * {
@@ -43,7 +43,10 @@
             min-height: 100%;
             overflow-x: clip;
             background-color: var(--bg-canvas);
-            background-image: radial-gradient(ellipse 80% 340px at 50% 0%, rgba(16, 185, 129, 0.08), transparent 72%);
+            background-image:
+                radial-gradient(ellipse 65% 280px at 15% 0%, rgba(16, 185, 129, 0.16), transparent 72%),
+                radial-gradient(ellipse 55% 260px at 85% 0%, rgba(56, 189, 248, 0.14), transparent 72%),
+                radial-gradient(ellipse 45% 220px at 50% 4%, rgba(251, 191, 36, 0.08), transparent 70%);
             background-repeat: no-repeat;
             color: var(--text-primary);
             font-family: 'DM Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
@@ -59,21 +62,23 @@
             flex-direction: column;
         }
 
-        /* Compact 2-zone Studio Top Bar: <= 56px mobile height (well inside 15% sticky cap) */
+        /* Vibrant 2px Studio Accent Line + Sticky Header (<= 58px height) */
         .top-bar {
             width: 100%;
             position: sticky;
             top: 0;
             z-index: 30;
+            border-top: 2px solid transparent;
+            border-image: linear-gradient(90deg, #10b981, #fbbf24, #38bdf8, #a78bfa) 1;
             border-bottom: 1px solid var(--border-hairline);
-            background: rgba(8, 13, 24, 0.88);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
+            background: rgba(7, 11, 20, 0.88);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
         }
 
         .top-bar-inner {
             width: 100%;
-            max-width: 1200px;
+            max-width: 1180px;
             margin: 0 auto;
             padding: 10px 24px;
             display: flex;
@@ -83,11 +88,14 @@
         }
 
         .brand-wordmark {
-            font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
-            font-size: 18px;
+            font-family: 'Outfit', system-ui, sans-serif;
+            font-size: 19px;
             font-weight: 800;
             letter-spacing: -0.02em;
-            color: var(--text-primary);
+            background: linear-gradient(135deg, #f8fafc 20%, #34d399 68%, #fbbf24 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
@@ -105,10 +113,10 @@
         .btn-primary {
             min-height: 40px;
             padding: 8px 16px;
-            border-radius: 9px;
+            border-radius: 10px;
             font-family: inherit;
             font-size: 13px;
-            font-weight: 600;
+            font-weight: 700;
             cursor: pointer;
             white-space: nowrap;
             flex-shrink: 0;
@@ -120,14 +128,14 @@
         }
 
         .btn-secondary {
-            border: 1px solid var(--border-strong);
-            background: var(--bg-surface);
-            color: var(--text-primary);
+            border: 1px solid rgba(56, 189, 248, 0.30);
+            background: rgba(15, 23, 42, 0.9);
+            color: #e0f2fe;
         }
 
         .btn-secondary:hover:not(:disabled) {
-            background: var(--bg-surface-hover);
-            border-color: rgba(248, 250, 252, 0.36);
+            background: rgba(56, 189, 248, 0.14);
+            border-color: rgba(56, 189, 248, 0.55);
         }
 
         .btn-secondary:disabled {
@@ -136,14 +144,14 @@
         }
 
         .btn-primary {
-            border: 1px solid rgba(52, 211, 153, 0.45);
-            background: var(--accent-emerald);
-            color: #052e16;
-            font-weight: 700;
+            border: 1px solid rgba(52, 211, 153, 0.55);
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: #ffffff;
+            box-shadow: 0 4px 14px rgba(16, 185, 129, 0.25);
         }
 
         .btn-primary:hover:not(:disabled) {
-            background: #34d399;
+            background: linear-gradient(135deg, #34d399, #10b981);
         }
 
         .btn-primary:disabled {
@@ -155,39 +163,40 @@
         input:focus-visible,
         select:focus-visible,
         a:focus-visible {
-            outline: 2px solid var(--accent-emerald);
+            outline: 2px solid var(--sky);
             outline-offset: 2px;
         }
 
         .workspace {
             width: 100%;
-            max-width: 1200px;
+            max-width: 1180px;
             margin: 0 auto;
-            padding: 28px 24px 72px;
+            padding: 26px 24px 72px;
             flex: 1;
             min-width: 0;
         }
 
+        /* Hero Header — Guaranteed Full-Width Title without Flex Squeezing */
         .workspace-header {
             display: flex;
             flex-wrap: wrap;
             align-items: flex-end;
             justify-content: space-between;
-            gap: 16px;
+            gap: 12px 24px;
             margin-bottom: 22px;
         }
 
         .workspace-title-group {
+            flex: 1 1 380px;
             min-width: 0;
-            flex: 1;
         }
 
         .workspace-title {
-            font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
-            font-size: clamp(24px, 3.2vw, 32px);
+            font-family: 'Outfit', system-ui, sans-serif;
+            font-size: clamp(26px, 3.6vw, 34px);
             font-weight: 800;
             letter-spacing: -0.025em;
-            line-height: 1.15;
+            line-height: 1.12;
             color: var(--text-primary);
             margin-bottom: 8px;
             text-wrap: balance;
@@ -196,17 +205,18 @@
         .workspace-subtitle {
             font-size: 14px;
             line-height: 1.55;
-            color: var(--text-muted);
+            color: var(--text-secondary);
             max-width: 64ch;
         }
 
         .account-meta {
             display: none;
             align-items: center;
-            gap: 10px;
+            gap: 6px;
             flex-wrap: wrap;
             font-size: 13px;
-            color: var(--text-secondary);
+            color: var(--text-muted);
+            flex-shrink: 0;
         }
 
         .account-meta.visible {
@@ -216,7 +226,7 @@
         .account-email {
             font-family: 'JetBrains Mono', monospace;
             font-size: 12px;
-            color: var(--text-secondary);
+            color: var(--emerald-bright);
             word-break: break-all;
         }
 
@@ -224,10 +234,10 @@
             display: none;
             margin-bottom: 18px;
             padding: 14px 16px;
-            border-radius: 10px;
-            border: 1px solid rgba(248, 113, 113, 0.45);
-            background: rgba(239, 68, 68, 0.12);
-            color: #fecaca;
+            border-radius: 12px;
+            border: 1px solid rgba(251, 113, 133, 0.5);
+            background: rgba(244, 63, 94, 0.14);
+            color: #fecdd3;
             font-size: 13px;
             font-weight: 500;
             line-height: 1.55;
@@ -238,57 +248,82 @@
             display: block;
         }
 
-        /* Interactive 4-column Summary Strip */
+        /* Vibrant 4-Card Interactive KPI Strip */
         .summary-strip {
             display: grid;
             grid-template-columns: repeat(4, minmax(0, 1fr));
-            border: 1px solid var(--border-hairline);
-            border-radius: 12px;
-            background: var(--bg-surface);
+            gap: 12px;
             margin-bottom: 20px;
-            overflow: hidden;
         }
 
         .summary-cell {
             appearance: none;
-            border: none;
-            border-right: 1px solid var(--border-hairline);
-            border-bottom: 2px solid transparent;
-            background: transparent;
+            position: relative;
+            border: 1px solid var(--border-hairline);
+            border-radius: 14px;
+            background: var(--bg-surface);
             color: inherit;
             font-family: inherit;
             text-align: left;
-            padding: 16px 18px 14px;
+            padding: 15px 16px 14px;
             cursor: pointer;
             min-width: 0;
-            transition: background-color 0.15s ease, border-bottom-color 0.15s ease;
+            overflow: hidden;
+            transition: transform 0.15s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.15s ease, background-color 0.15s ease;
         }
 
-        .summary-cell:last-child {
-            border-right: none;
+        .summary-cell::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            opacity: 0.78;
         }
+
+        .summary-cell[data-kpi-status="all"] {
+            background: linear-gradient(180deg, rgba(167, 139, 250, 0.11), rgba(15, 23, 42, 0.96) 65%);
+        }
+        .summary-cell[data-kpi-status="all"]::before { background: linear-gradient(90deg, #8b5cf6, #38bdf8); }
+
+        .summary-cell[data-kpi-status="new"] {
+            background: linear-gradient(180deg, rgba(56, 189, 248, 0.12), rgba(15, 23, 42, 0.96) 65%);
+        }
+        .summary-cell[data-kpi-status="new"]::before { background: linear-gradient(90deg, #38bdf8, #60a5fa); }
+
+        .summary-cell[data-kpi-status="planned"] {
+            background: linear-gradient(180deg, rgba(251, 191, 36, 0.12), rgba(15, 23, 42, 0.96) 65%);
+        }
+        .summary-cell[data-kpi-status="planned"]::before { background: linear-gradient(90deg, #f59e0b, #fbbf24); }
+
+        .summary-cell[data-kpi-status="done"] {
+            background: linear-gradient(180deg, rgba(16, 185, 129, 0.13), rgba(15, 23, 42, 0.96) 65%);
+        }
+        .summary-cell[data-kpi-status="done"]::before { background: linear-gradient(90deg, #10b981, #34d399); }
 
         .summary-cell:hover {
-            background: var(--bg-surface-hover);
+            transform: translateY(-1px);
+            border-color: var(--border-strong);
         }
 
-        .summary-cell.is-active {
-            background: rgba(16, 185, 129, 0.08);
-            border-bottom-color: var(--accent-emerald);
-        }
+        .summary-cell.is-active[data-kpi-status="all"] { border-color: rgba(167, 139, 250, 0.65); }
+        .summary-cell.is-active[data-kpi-status="new"] { border-color: rgba(56, 189, 248, 0.65); }
+        .summary-cell.is-active[data-kpi-status="planned"] { border-color: rgba(251, 191, 36, 0.65); }
+        .summary-cell.is-active[data-kpi-status="done"] { border-color: rgba(52, 211, 153, 0.65); }
 
         .summary-top {
             display: flex;
             align-items: baseline;
             justify-content: space-between;
-            gap: 8px;
-            margin-bottom: 6px;
+            gap: 6px;
+            margin-bottom: 8px;
         }
 
         .summary-label {
             font-size: 13px;
-            font-weight: 600;
-            color: var(--text-secondary);
+            font-weight: 700;
+            color: var(--text-primary);
         }
 
         .summary-hint {
@@ -299,23 +334,23 @@
 
         .summary-value {
             font-family: 'JetBrains Mono', monospace;
-            font-size: 26px;
+            font-size: 28px;
             font-weight: 600;
             font-variant-numeric: tabular-nums;
-            line-height: 1.15;
-            color: var(--text-primary);
+            line-height: 1.1;
         }
 
-        .summary-value.tone-new { color: var(--state-new); }
-        .summary-value.tone-planned { color: var(--state-planned); }
-        .summary-value.tone-done { color: var(--state-done); }
+        .tone-all { color: #c4b5fd; }
+        .tone-new { color: #38bdf8; }
+        .tone-planned { color: #fbbf24; }
+        .tone-done { color: #34d399; }
 
-        /* Controls & Filter Toolbar */
+        /* Organized Controls Section */
         .controls-stack {
             display: flex;
             flex-direction: column;
             gap: 10px;
-            margin-bottom: 18px;
+            margin-bottom: 20px;
             min-width: 0;
         }
 
@@ -334,7 +369,7 @@
             scrollbar-width: none;
             -ms-overflow-style: none;
             -webkit-overflow-scrolling: touch;
-            border-radius: 10px;
+            border-radius: 12px;
         }
 
         .tab-scroller::-webkit-scrollbar {
@@ -348,15 +383,15 @@
             padding: 4px;
             background: var(--bg-surface);
             border: 1px solid var(--border-hairline);
-            border-radius: 10px;
+            border-radius: 12px;
             min-width: max-content;
         }
 
         .seg-btn {
             min-height: 36px;
             padding: 6px 12px;
-            border: none;
-            border-radius: 7px;
+            border: 1px solid transparent;
+            border-radius: 8px;
             background: transparent;
             color: var(--text-muted);
             font-family: inherit;
@@ -368,24 +403,72 @@
             display: inline-flex;
             align-items: center;
             gap: 6px;
-            transition: background-color 0.14s ease, color 0.14s ease;
+            transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
         }
 
         .seg-btn:hover {
             color: var(--text-primary);
-            background: rgba(255, 255, 255, 0.04);
+            background: rgba(255, 255, 255, 0.05);
         }
 
         .seg-btn.active {
-            background: rgba(16, 185, 129, 0.18);
-            color: #ecfdf5;
+            background: rgba(56, 189, 248, 0.18);
+            border-color: rgba(56, 189, 248, 0.45);
+            color: #e0f2fe;
+        }
+
+        .seg-btn[data-status="new"].active {
+            background: rgba(56, 189, 248, 0.2);
+            border-color: rgba(56, 189, 248, 0.55);
+            color: #e0f2fe;
+        }
+        .seg-btn[data-status="planned"].active {
+            background: rgba(251, 191, 36, 0.2);
+            border-color: rgba(251, 191, 36, 0.55);
+            color: #fef3c7;
+        }
+        .seg-btn[data-status="done"].active {
+            background: rgba(16, 185, 129, 0.2);
+            border-color: rgba(52, 211, 153, 0.55);
+            color: #d1fae5;
+        }
+        .seg-btn[data-status="archived"].active {
+            background: rgba(148, 163, 184, 0.2);
+            border-color: rgba(148, 163, 184, 0.45);
+            color: #f1f5f9;
+        }
+
+        .seg-btn[data-cat="food"].active {
+            background: rgba(251, 191, 36, 0.18);
+            border-color: rgba(251, 191, 36, 0.5);
+            color: #fef3c7;
+        }
+        .seg-btn[data-cat="theme_skin"].active {
+            background: rgba(167, 139, 250, 0.2);
+            border-color: rgba(167, 139, 250, 0.55);
+            color: #ede9fe;
+        }
+        .seg-btn[data-cat="feature"].active {
+            background: rgba(56, 189, 248, 0.2);
+            border-color: rgba(56, 189, 248, 0.55);
+            color: #e0f2fe;
+        }
+        .seg-btn[data-cat="bug"].active {
+            background: rgba(251, 113, 133, 0.2);
+            border-color: rgba(251, 113, 133, 0.55);
+            color: #ffe4e6;
+        }
+        .seg-btn[data-cat="other"].active {
+            background: rgba(16, 185, 129, 0.2);
+            border-color: rgba(52, 211, 153, 0.55);
+            color: #d1fae5;
         }
 
         .seg-count {
             font-family: 'JetBrains Mono', monospace;
             font-size: 11px;
             font-variant-numeric: tabular-nums;
-            opacity: 0.8;
+            opacity: 0.85;
         }
 
         .search-sort-row {
@@ -404,12 +487,12 @@
 
         .search-icon {
             position: absolute;
-            left: 13px;
+            left: 14px;
             top: 50%;
             transform: translateY(-50%);
             width: 16px;
             height: 16px;
-            color: var(--text-muted);
+            color: var(--sky);
             pointer-events: none;
         }
 
@@ -417,8 +500,8 @@
             width: 100%;
             min-width: 0;
             min-height: 44px;
-            padding: 8px 38px 8px 38px;
-            border-radius: 10px;
+            padding: 8px 38px 8px 40px;
+            border-radius: 11px;
             border: 1px solid var(--border-hairline);
             background: var(--bg-surface);
             color: var(--text-primary);
@@ -438,7 +521,7 @@
             width: 32px;
             height: 32px;
             border: none;
-            border-radius: 7px;
+            border-radius: 8px;
             background: transparent;
             color: var(--text-muted);
             font-size: 18px;
@@ -460,8 +543,8 @@
 
         .select-control {
             min-height: 44px;
-            padding: 8px 12px;
-            border-radius: 10px;
+            padding: 8px 14px;
+            border-radius: 11px;
             border: 1px solid var(--border-hairline);
             background: var(--bg-surface);
             color: var(--text-primary);
@@ -472,45 +555,53 @@
             min-width: 0;
         }
 
-        /* Single-elevation Inbox List Panel */
+        /* Cleanly Organized Request Cards Feed */
         .requests-panel {
             width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .request-card {
+            padding: 20px 22px;
+            border-radius: 14px;
             border: 1px solid var(--border-hairline);
-            border-radius: 12px;
-            background: var(--bg-surface);
-            overflow: hidden;
+            background: linear-gradient(180deg, rgba(19, 30, 54, 0.92), rgba(15, 23, 42, 0.98));
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            transition: border-color 0.16s ease, background-color 0.16s ease;
         }
 
-        .request-row {
-            padding: 20px 24px;
-            border-bottom: 1px solid var(--border-hairline);
-            display: grid;
-            grid-template-columns: minmax(0, 1fr) auto;
-            align-items: start;
-            gap: 24px;
-            transition: background-color 0.14s ease;
+        .request-card:hover {
+            border-color: var(--border-strong);
         }
 
-        .request-row:last-child {
-            border-bottom: none;
+        .card-header {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 10px 16px;
+            flex-wrap: wrap;
         }
 
-        .request-row:hover {
-            background: var(--bg-surface-hover);
-        }
-
-        .request-body {
-            min-width: 0;
-        }
-
-        .request-meta {
+        .card-meta-left {
             display: flex;
             flex-wrap: wrap;
             align-items: center;
             gap: 6px 8px;
             font-size: 13px;
             color: var(--text-muted);
-            margin-bottom: 10px;
+            min-width: 0;
+        }
+
+        .card-meta-right {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+            white-space: nowrap;
             font-variant-numeric: tabular-nums;
         }
 
@@ -518,20 +609,32 @@
             color: rgba(148, 163, 184, 0.45);
         }
 
-        .meta-category {
-            color: var(--text-primary);
+        .meta-cat {
+            font-family: 'Outfit', system-ui, sans-serif;
+            font-size: 14px;
             font-weight: 700;
+            letter-spacing: 0.01em;
         }
 
+        .cat-food { color: #fbbf24; }
+        .cat-theme_skin { color: #c084fc; }
+        .cat-feature { color: #38bdf8; }
+        .cat-bug { color: #fb7185; }
+        .cat-other { color: #34d399; }
+
         .meta-topic {
-            color: var(--text-secondary);
+            color: var(--text-primary);
             font-weight: 600;
         }
 
-        .meta-status-new { color: var(--state-new); font-weight: 700; }
-        .meta-status-planned { color: var(--state-planned); font-weight: 700; }
-        .meta-status-done { color: var(--state-done); font-weight: 700; }
-        .meta-status-archived { color: var(--state-archived); font-weight: 700; }
+        .meta-platform {
+            color: var(--text-secondary);
+        }
+
+        .meta-status-new { color: var(--sky); font-weight: 700; }
+        .meta-status-planned { color: var(--gold); font-weight: 700; }
+        .meta-status-done { color: var(--emerald-bright); font-weight: 700; }
+        .meta-status-archived { color: var(--slate); font-weight: 700; }
 
         .meta-time {
             font-family: 'JetBrains Mono', monospace;
@@ -540,49 +643,58 @@
         }
 
         .request-message {
-            font-size: 15px;
-            line-height: 1.62;
-            color: var(--text-primary);
+            font-size: 16px;
+            font-weight: 500;
+            line-height: 1.55;
+            color: #ffffff;
             white-space: pre-wrap;
             overflow-wrap: anywhere;
             max-width: 72ch;
         }
 
-        .request-details-row {
-            margin-top: 14px;
+        .card-details {
             display: flex;
             flex-wrap: wrap;
             align-items: center;
+            justify-content: space-between;
             gap: 10px 16px;
+            padding-top: 12px;
+            border-top: 1px solid rgba(148, 163, 184, 0.12);
             font-size: 13px;
-            color: var(--text-secondary);
         }
 
-        .contact-line {
-            display: inline-flex;
+        .contact-group {
+            display: flex;
             align-items: center;
-            gap: 8px;
+            gap: 10px;
             flex-wrap: wrap;
             min-width: 0;
         }
 
-        .contact-label {
-            color: var(--text-muted);
-        }
-
-        .contact-value {
-            color: var(--text-primary);
-            font-weight: 600;
+        .contact-text {
+            color: var(--text-secondary);
             overflow-wrap: anywhere;
         }
 
+        .contact-text strong {
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+
+        .contact-actions {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            flex-shrink: 0;
+        }
+
         .inline-link-btn {
-            min-height: 32px;
-            padding: 4px 10px;
-            border-radius: 7px;
-            border: 1px solid var(--border-hairline);
-            background: transparent;
-            color: var(--text-secondary);
+            min-height: 34px;
+            padding: 5px 11px;
+            border-radius: 8px;
+            border: 1px solid rgba(56, 189, 248, 0.28);
+            background: rgba(56, 189, 248, 0.08);
+            color: #bae6fd;
             font-family: inherit;
             font-size: 12px;
             font-weight: 600;
@@ -591,47 +703,59 @@
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+            white-space: nowrap;
+            transition: background-color 0.14s ease, border-color 0.14s ease;
         }
 
         .inline-link-btn:hover {
-            background: rgba(255, 255, 255, 0.06);
-            border-color: var(--border-strong);
-            color: var(--text-primary);
+            background: rgba(56, 189, 248, 0.18);
+            border-color: rgba(56, 189, 248, 0.55);
         }
 
-        .request-id-text {
+        .meta-footer-id {
             font-family: 'JetBrains Mono', monospace;
             font-size: 11px;
             color: var(--text-muted);
+            font-variant-numeric: tabular-nums;
         }
 
-        .request-actions {
+        /* Clean Segmented Triage Bar on Card Bottom */
+        .triage-row {
             display: flex;
             align-items: center;
-            gap: 6px;
+            justify-content: space-between;
+            gap: 10px;
             flex-wrap: wrap;
-            justify-content: flex-end;
-            max-width: 390px;
+        }
+
+        .status-triage-group {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 6px;
+            flex: 1 1 320px;
+            max-width: 440px;
         }
 
         .action-btn {
-            min-height: 38px;
-            padding: 7px 12px;
-            border-radius: 8px;
+            min-height: 40px;
+            padding: 7px 10px;
+            border-radius: 9px;
             border: 1px solid var(--border-hairline);
-            background: rgba(255, 255, 255, 0.02);
+            background: rgba(255, 255, 255, 0.03);
             color: var(--text-secondary);
             font-family: inherit;
-            font-size: 12px;
-            font-weight: 600;
+            font-size: 12.5px;
+            font-weight: 700;
             cursor: pointer;
             white-space: nowrap;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
             transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
         }
 
         .action-btn:hover:not(:disabled) {
-            background: rgba(255, 255, 255, 0.07);
+            background: rgba(255, 255, 255, 0.08);
             color: var(--text-primary);
             border-color: var(--border-strong);
         }
@@ -642,48 +766,61 @@
         }
 
         .action-btn.is-current[data-status="new"] {
-            background: rgba(96, 165, 250, 0.16);
-            border-color: rgba(96, 165, 250, 0.55);
-            color: #dbeafe;
+            background: rgba(56, 189, 248, 0.22);
+            border-color: rgba(56, 189, 248, 0.65);
+            color: #e0f2fe;
         }
 
         .action-btn.is-current[data-status="planned"] {
-            background: rgba(251, 191, 36, 0.16);
-            border-color: rgba(251, 191, 36, 0.55);
+            background: rgba(251, 191, 36, 0.22);
+            border-color: rgba(251, 191, 36, 0.65);
             color: #fef3c7;
         }
 
         .action-btn.is-current[data-status="done"] {
-            background: rgba(74, 222, 128, 0.16);
-            border-color: rgba(74, 222, 128, 0.55);
-            color: #dcfce7;
+            background: rgba(16, 185, 129, 0.24);
+            border-color: rgba(52, 211, 153, 0.65);
+            color: #d1fae5;
         }
 
         .action-btn.is-current[data-status="archived"] {
-            background: rgba(148, 163, 184, 0.16);
-            border-color: rgba(148, 163, 184, 0.5);
+            background: rgba(148, 163, 184, 0.2);
+            border-color: rgba(148, 163, 184, 0.55);
             color: #f1f5f9;
         }
 
+        .delete-group {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            flex-shrink: 0;
+        }
+
         .action-btn.danger {
-            color: #fca5a5;
+            padding: 7px 14px;
+            color: #fda4af;
+            border-color: rgba(251, 113, 133, 0.26);
+            background: rgba(244, 63, 94, 0.07);
         }
 
         .action-btn.danger:hover:not(:disabled),
         .action-btn.danger.confirming {
-            border-color: rgba(248, 113, 113, 0.65);
-            background: rgba(239, 68, 68, 0.18);
-            color: #fecaca;
+            border-color: rgba(251, 113, 133, 0.7);
+            background: rgba(244, 63, 94, 0.24);
+            color: #ffe4e6;
         }
 
         .center-state {
-            padding: 56px 24px;
+            padding: 52px 24px;
             text-align: center;
+            border-radius: 14px;
+            border: 1px solid var(--border-hairline);
+            background: var(--bg-surface);
         }
 
         .center-state h2 {
-            font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
-            font-size: 20px;
+            font-family: 'Outfit', system-ui, sans-serif;
+            font-size: 21px;
             font-weight: 700;
             color: var(--text-primary);
             margin-bottom: 10px;
@@ -698,13 +835,11 @@
             margin: 0 auto 22px;
         }
 
-        .skeleton-row {
-            padding: 20px 24px;
-            border-bottom: 1px solid var(--border-hairline);
-        }
-
-        .skeleton-row:last-child {
-            border-bottom: none;
+        .skeleton-card {
+            padding: 20px 22px;
+            border-radius: 14px;
+            border: 1px solid var(--border-hairline);
+            background: var(--bg-surface);
         }
 
         .skeleton-bar {
@@ -725,13 +860,13 @@
         }
 
         .footer-note {
-            margin-top: 20px;
+            margin-top: 22px;
             font-size: 12px;
             color: var(--text-muted);
             display: flex;
             flex-wrap: wrap;
             justify-content: space-between;
-            gap: 10px 16px;
+            gap: 8px 16px;
             font-variant-numeric: tabular-nums;
         }
 
@@ -742,14 +877,14 @@
             transform: translateX(-50%) translateY(16px);
             opacity: 0;
             pointer-events: none;
-            padding: 10px 16px;
-            border-radius: 10px;
-            border: 1px solid var(--border-strong);
-            background: #162238;
-            color: var(--text-primary);
+            padding: 10px 18px;
+            border-radius: 11px;
+            border: 1px solid rgba(52, 211, 153, 0.45);
+            background: #0f1f2e;
+            color: #ecfdf5;
             font-size: 13px;
             font-weight: 600;
-            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5);
             z-index: 50;
             transition: opacity 0.16s ease, transform 0.16s cubic-bezier(0.16, 1, 0.3, 1);
             max-width: calc(100vw - 32px);
@@ -761,38 +896,42 @@
             transform: translateX(-50%) translateY(0);
         }
 
-        @media (max-width: 860px) {
+        @media (max-width: 820px) {
             .top-bar-inner {
                 padding: 10px 16px;
                 gap: 10px;
             }
             .brand-wordmark {
-                font-size: 16px;
+                font-size: 17px;
             }
             .btn-secondary,
             .btn-primary {
                 min-height: 40px;
-                padding: 8px 12px;
+                padding: 8px 13px;
                 font-size: 13px;
             }
             .workspace {
-                padding: 20px 16px 64px;
+                padding: 18px 16px 64px;
+            }
+            .workspace-header {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 10px;
+                margin-bottom: 18px;
+            }
+            .workspace-title-group {
+                flex: none;
+                width: 100%;
             }
             .summary-strip {
                 grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 10px;
             }
             .summary-cell {
                 padding: 14px 14px 12px;
             }
-            .summary-cell:nth-child(2) {
-                border-right: none;
-            }
-            .summary-cell:nth-child(1),
-            .summary-cell:nth-child(2) {
-                border-bottom: 1px solid var(--border-hairline);
-            }
             .summary-value {
-                font-size: 24px;
+                font-size: 25px;
             }
             .search-sort-row {
                 grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -800,31 +939,29 @@
             .search-box {
                 grid-column: 1 / -1;
             }
-            .request-row {
-                grid-template-columns: minmax(0, 1fr);
-                padding: 18px 16px;
-                gap: 16px;
+            .request-card {
+                padding: 16px;
+                gap: 12px;
             }
-            .request-actions {
+            .triage-row {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .status-triage-group {
+                flex: none;
                 max-width: none;
                 width: 100%;
-                display: grid;
-                grid-template-columns: repeat(2, minmax(0, 1fr));
-                gap: 8px;
             }
             .action-btn {
                 min-height: 44px;
+                font-size: 12.5px;
+            }
+            .delete-group {
                 width: 100%;
-                justify-content: center;
-                display: inline-flex;
-                align-items: center;
+                justify-content: flex-end;
             }
-            .action-btn.danger:not(.confirming) {
-                grid-column: 1 / -1;
-            }
-            .inline-link-btn {
-                min-height: 38px;
-                padding: 6px 12px;
+            .action-btn.danger {
+                min-height: 40px;
             }
         }
 
@@ -864,7 +1001,7 @@
                     </p>
                 </div>
                 <div id="account-meta" class="account-meta">
-                    <span>Signed in as</span>
+                    <span>Studio account:</span>
                     <span id="auth-user-label" class="account-email"></span>
                 </div>
             </div>
@@ -877,7 +1014,7 @@
                         <span class="summary-label">Total</span>
                         <span class="summary-hint">All items</span>
                     </div>
-                    <div id="stat-total" class="summary-value">0</div>
+                    <div id="stat-total" class="summary-value tone-all">0</div>
                 </button>
                 <button type="button" class="summary-cell" data-kpi-status="new">
                     <div class="summary-top">
@@ -906,7 +1043,7 @@
                 <div class="filter-row">
                     <div class="tab-scroller">
                         <div id="filter-status-bar" class="segmented-bar" role="group" aria-label="Filter by status">
-                            <button type="button" class="seg-btn active" data-status="all">All Statuses <span id="count-status-all" class="seg-count">0</span></button>
+                            <button type="button" class="seg-btn active" data-status="all">All <span id="count-status-all" class="seg-count">0</span></button>
                             <button type="button" class="seg-btn" data-status="new">New <span id="count-status-new" class="seg-count">0</span></button>
                             <button type="button" class="seg-btn" data-status="planned">Planned <span id="count-status-planned" class="seg-count">0</span></button>
                             <button type="button" class="seg-btn" data-status="done">Done <span id="count-status-done" class="seg-count">0</span></button>
@@ -916,11 +1053,11 @@
 
                     <div class="tab-scroller">
                         <div id="filter-category-bar" class="segmented-bar" role="group" aria-label="Filter by category">
-                            <button type="button" class="seg-btn active" data-cat="all">All Categories</button>
-                            <button type="button" class="seg-btn" data-cat="food">Food Item</button>
+                            <button type="button" class="seg-btn active" data-cat="all">All Types</button>
+                            <button type="button" class="seg-btn" data-cat="food">Food</button>
                             <button type="button" class="seg-btn" data-cat="theme_skin">Theme / Skin</button>
-                            <button type="button" class="seg-btn" data-cat="feature">Feature / Mode</button>
-                            <button type="button" class="seg-btn" data-cat="bug">Bug / Issue</button>
+                            <button type="button" class="seg-btn" data-cat="feature">Feature</button>
+                            <button type="button" class="seg-btn" data-cat="bug">Bug</button>
                             <button type="button" class="seg-btn" data-cat="other">Other</button>
                         </div>
                     </div>
@@ -1345,15 +1482,15 @@
             if (!authReady || loadingData) {
                 visibleCountNote.textContent = '';
                 panel.innerHTML = `
-                    <div class="skeleton-row">
+                    <div class="skeleton-card">
                         <div class="skeleton-bar short"></div>
                         <div class="skeleton-bar long"></div>
                     </div>
-                    <div class="skeleton-row">
+                    <div class="skeleton-card">
                         <div class="skeleton-bar short"></div>
                         <div class="skeleton-bar long"></div>
                     </div>
-                    <div class="skeleton-row">
+                    <div class="skeleton-card">
                         <div class="skeleton-bar short"></div>
                         <div class="skeleton-bar long"></div>
                     </div>
@@ -1413,9 +1550,10 @@
             }
 
             panel.innerHTML = filtered.map((item) => {
+                const catKey = ['food', 'theme_skin', 'feature', 'bug', 'other'].includes(item.category) ? item.category : 'other';
                 const catText = categoryLabels[item.category] || item.category || 'Other';
                 const topicHtml = item.customTopic
-                    ? `<span class="meta-sep" aria-hidden="true">&middot;</span><span class="meta-topic">Topic: ${escapeHtml(item.customTopic)}</span>`
+                    ? `<span class="meta-sep" aria-hidden="true">&middot;</span><span class="meta-topic">${escapeHtml(item.customTopic)}</span>`
                     : '';
                 const st = item.status || 'new';
                 const stLabel = statusLabels[st] || 'New';
@@ -1430,56 +1568,65 @@
 
                 const contactBlock = contactStr
                     ? `
-                        <span class="contact-line">
-                            <span class="contact-label">Contact / Email:</span>
-                            <span class="contact-value">${escapeHtml(contactStr)}</span>
-                            <button type="button" class="inline-link-btn" data-copy="${escapeHtml(contactStr)}">Copy</button>
-                            ${emailReplyLink}
-                        </span>
-                    `
-                    : `<span class="contact-label">No contact email provided</span>`;
-
-                return `
-                    <article class="request-row" data-id="${escapeHtml(item.id)}">
-                        <div class="request-body">
-                            <div class="request-meta">
-                                <span class="meta-category">${escapeHtml(catText)}</span>
-                                ${topicHtml}
-                                <span class="meta-sep" aria-hidden="true">&middot;</span>
-                                <span class="meta-status-${escapeHtml(st)}">${escapeHtml(stLabel)}</span>
-                                <span class="meta-sep" aria-hidden="true">&middot;</span>
-                                <span>${escapeHtml(item.platform || 'Web')}</span>
-                                <span class="meta-sep" aria-hidden="true">&middot;</span>
-                                <span class="meta-time" title="${escapeHtml(exactTime)}">${escapeHtml(relTime)} (${escapeHtml(exactTime)})</span>
-                            </div>
-                            <p class="request-message">${escapeHtml(item.message)}</p>
-                            <div class="request-details-row">
-                                ${contactBlock}
-                                <span class="request-id-text">ID: ${escapeHtml(item.id)}</span>
+                        <div class="contact-group">
+                            <span class="contact-text">Contact: <strong>${escapeHtml(contactStr)}</strong></span>
+                            <div class="contact-actions">
+                                <button type="button" class="inline-link-btn" data-copy="${escapeHtml(contactStr)}">Copy</button>
+                                ${emailReplyLink}
                             </div>
                         </div>
-                        <div class="request-actions">
-                            <button type="button" class="action-btn${st === 'new' ? ' is-current' : ''}" data-action="status" data-status="new" ${isBusy ? 'disabled' : ''}>New</button>
-                            <button type="button" class="action-btn${st === 'planned' ? ' is-current' : ''}" data-action="status" data-status="planned" ${isBusy ? 'disabled' : ''}>Planned</button>
-                            <button type="button" class="action-btn${st === 'done' ? ' is-current' : ''}" data-action="status" data-status="done" ${isBusy ? 'disabled' : ''}>Done</button>
-                            <button type="button" class="action-btn${st === 'archived' ? ' is-current' : ''}" data-action="status" data-status="archived" ${isBusy ? 'disabled' : ''}>Archive</button>
-                            ${isConfirmingDelete
-                                ? `
-                                    <button type="button" class="action-btn danger confirming" data-action="confirm-delete" ${isBusy ? 'disabled' : ''}>${isBusy ? 'Deleting...' : 'Confirm Delete'}</button>
-                                    <button type="button" class="action-btn" data-action="cancel-delete" ${isBusy ? 'disabled' : ''}>Cancel</button>
-                                `
-                                : `<button type="button" class="action-btn danger" data-action="delete" ${isBusy ? 'disabled' : ''}>Delete</button>`
-                            }
+                    `
+                    : `<span class="contact-text">No contact provided</span>`;
+
+                return `
+                    <article class="request-card" data-id="${escapeHtml(item.id)}">
+                        <div class="card-header">
+                            <div class="card-meta-left">
+                                <span class="meta-cat cat-${escapeHtml(catKey)}">${escapeHtml(catText)}</span>
+                                ${topicHtml}
+                                <span class="meta-sep" aria-hidden="true">&middot;</span>
+                                <span class="meta-platform">${escapeHtml(item.platform || 'Web')}</span>
+                            </div>
+                            <div class="card-meta-right">
+                                <span class="meta-status-${escapeHtml(st)}">${escapeHtml(stLabel)}</span>
+                                <span class="meta-sep" aria-hidden="true">&middot;</span>
+                                <span class="meta-time" title="${escapeHtml(exactTime)}">${escapeHtml(relTime)}</span>
+                            </div>
+                        </div>
+
+                        <p class="request-message">${escapeHtml(item.message)}</p>
+
+                        <div class="card-details">
+                            ${contactBlock}
+                            <span class="meta-footer-id">${escapeHtml(exactTime)} &middot; ${escapeHtml(item.id)}</span>
+                        </div>
+
+                        <div class="triage-row">
+                            <div class="status-triage-group">
+                                <button type="button" class="action-btn${st === 'new' ? ' is-current' : ''}" data-action="status" data-status="new" ${isBusy ? 'disabled' : ''}>New</button>
+                                <button type="button" class="action-btn${st === 'planned' ? ' is-current' : ''}" data-action="status" data-status="planned" ${isBusy ? 'disabled' : ''}>Planned</button>
+                                <button type="button" class="action-btn${st === 'done' ? ' is-current' : ''}" data-action="status" data-status="done" ${isBusy ? 'disabled' : ''}>Done</button>
+                                <button type="button" class="action-btn${st === 'archived' ? ' is-current' : ''}" data-action="status" data-status="archived" ${isBusy ? 'disabled' : ''}>Archive</button>
+                            </div>
+                            <div class="delete-group">
+                                ${isConfirmingDelete
+                                    ? `
+                                        <button type="button" class="action-btn danger confirming" data-action="confirm-delete" ${isBusy ? 'disabled' : ''}>${isBusy ? 'Deleting...' : 'Confirm Delete'}</button>
+                                        <button type="button" class="action-btn" data-action="cancel-delete" ${isBusy ? 'disabled' : ''}>Cancel</button>
+                                    `
+                                    : `<button type="button" class="action-btn danger" data-action="delete" ${isBusy ? 'disabled' : ''}>Delete</button>`
+                                }
+                            </div>
                         </div>
                     </article>
                 `;
             }).join('');
 
-            panel.querySelectorAll('.request-row').forEach((row) => {
-                const id = row.getAttribute('data-id');
+            panel.querySelectorAll('.request-card').forEach((card) => {
+                const id = card.getAttribute('data-id');
                 if (!id) return;
 
-                row.querySelectorAll('button[data-action]').forEach((btn) => {
+                card.querySelectorAll('button[data-action]').forEach((btn) => {
                     btn.addEventListener('click', () => {
                         const action = btn.getAttribute('data-action');
                         if (action === 'status') {
@@ -1497,7 +1644,7 @@
                     });
                 });
 
-                row.querySelectorAll('button[data-copy]').forEach((btn) => {
+                card.querySelectorAll('button[data-copy]').forEach((btn) => {
                     btn.addEventListener('click', async () => {
                         const text = btn.getAttribute('data-copy') || '';
                         try {
